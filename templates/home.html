@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %} Home Page {% endblock %}
+
+{% block container %}
+<div class="container-md bg-transparent">
+    <div class="row mb-3 mt-2">
+        <div class="row row-cols-lg-4 row-cols-md-2 row-cols-1 g-2 border rounded shadow-lg">
+
+            {% for product in products %}
+            <div class="col">
+                <div class="card m-3" style="width: 18rem;">
+                    <img src="{{ product['image'] }}"
+                         class="card-img-top"
+                         alt="{{ product['name'] }}"
+                         style="object-fit: cover; height: 278px;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product["price"] }} </h5>
+                        <p class="card-text">{{ product["name"] }}</p>
+                        <a href="/card/{{ loop.index0 }}" class="btn btn-warning">ყიდვა</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %} Main Page {%endblock%}
+
+{% block container %}
+<div class="container-md bg-transparent">
+    <div class="row mb-3 mt-2">
+        <div class="col">
+            <div id="carouselExampleIndicators" class="carousel slide">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
+                            class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                            aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                            aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner border rounded shadow-lg">
+                    <div class="carousel-item active">
+                        <img src="https://saloni.furniture/wp-content/uploads/orion-modular-sofa-p25.jpg" class="d-block w-100" alt="slide 1"
+                             style="object-fit: cover;">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://oltdesign.ae/wp-content/uploads/sites/3/2025/02/key-elements-luxury-kitchen-key-elements-luxury-kitchen-2048x1280.jpg"
+                             class="d-block w-100" alt="..." style="object-fit: cover;">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://www.customfurnish.com/blogs/wp-content/uploads/2025/05/Living_-3-3.webp"
+                             class="d-block w-100" alt="..." style="object-fit: cover;">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                        data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                        data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-md bg-transparent">
+    <div class="row mb-3 mt-2">
+        <div class="row row-cols-lg-4 row-cols-md-2 row-cols-1 g-2 border rounded shadow-lg">
+
+            {% for product in products %}
+            <div class="col">
+                <div class="card m-3" style="width: 18rem;">
+                    <img src="{{ product['image'] }}"
+                         class="card-img-top"
+                         alt="{{ product['name'] }}"
+                         style="object-fit: cover; height: 278px;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product["price"] }} </h5>
+                        <p class="card-text">{{ product["name"] }}</p>
+                        <a href="/card/{{ loop.index0 }}" class="btn btn-warning">ყიდვა</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

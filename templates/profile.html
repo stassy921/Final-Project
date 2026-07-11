@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %} User Profile {% endblock %}
+
+{% block container %}
+<div class="container my-5">
+    <h1>Welcome to your profile, {{ user.username }}!</h1>
+    <p>Your registration was successful.</p>
+
+    <hr>
+
+    <h3>Account Details</h3>
+    <ul>
+        <li><strong>User ID:</strong> {{ user.id }}</li>
+        <li><strong>Username:</strong> {{ user.username }}</li>
+        <li><strong>Gender:</strong> {{ user.gender }}</li>
+        <li><strong>Birthday:</strong> {{ user.birthday }}</li>
+        <li><strong>Country:</strong> {{ user.country }}</li>
+    </ul>
+</div>
+{% endblock %}

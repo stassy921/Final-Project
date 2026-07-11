@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %} LogIn Page {%endblock%}
+
+{% block container %}
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="col-6 offset my-3">
+        <div class="row mt-2">
+            <input type="text" placeholder="იუზერნეიმი" class="form-control">
+        </div>
+
+        <div class="row mt-2">
+            <input type="password" id="loginPassword" placeholder="პაროლი" class="form-control">
+        </div>
+
+        <div class="row mt-3">
+            <a href="/login" class="btn btn-warning">
+                Login
+            </a>
+        </div>
+        <div class="row mt-2">
+            <a href="/register" class="btn btn-white">
+                Or Register
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

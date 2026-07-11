@@ -1,0 +1,5 @@
+.about-image {
+    width: 600px;
+    height: 500px;
+    object-fit: cover;
+}

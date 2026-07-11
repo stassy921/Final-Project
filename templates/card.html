@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %} Card Page {%endblock%}
+
+{% block container %}
+<div class="container bg-white my-5 p-4 rounded shadow">
+    <div class="row align-items-center">
+
+        <div class="col-6">
+           <img src="{{ product['image'] }}" class="rounded" style="width: 100%; height: auto; max-width: 100%;" alt="{{ product['name'] }}">
+        </div>
+        <div class="col-6">
+            <h5 class="font-weight-bold">{{ product['name'] }}</h5>
+            <p class="text-muted">ბრენდი: AVEJI</p>
+
+            <div class="my-3">
+                <span class="h2 font-weight-bold; text-dark">{{ product["price"] }}</span>
+            </div>
+
+            <button class="btn btn-warning w-100 py-2 fw-bold">ყიდვა</button>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
